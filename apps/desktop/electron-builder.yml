@@ -36,14 +36,22 @@ extraResources:
       - scheduler/LICENSE
       - tailwindcss/LICENSE
       - vite/LICENSE.md
-  - from: dist/AntigravityPetWatcher.exe
-    to: AntigravityPetWatcher.exe
   - from: ../../docs/assets/app-icon.png
     to: app-icon.png
+mac:
+  icon: ../../docs/assets/app-icon.png
+  target: dmg
+  artifactName: antigravity-desktop-pet-${version}-macOS-Beta-${arch}.${ext}
+  identity: '-'
+  hardenedRuntime: false
+  notarize: false
 win:
   icon: ../../docs/assets/app-icon.ico
   target: nsis
   artifactName: antigravity-desktop-pet-${version}-Setup.exe
+  extraResources:
+    - from: dist/AntigravityPetWatcher.exe
+      to: AntigravityPetWatcher.exe
 nsis:
   include: installer/follow-antigravity.nsh
   installerIcon: ../../docs/assets/app-icon.ico

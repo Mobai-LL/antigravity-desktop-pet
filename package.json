@@ -15,6 +15,7 @@
     "dev": "npm --workspace=@agpet/desktop run dev",
     "build": "npm --workspace=@agpet/core run build && npm --workspace=@agpet/hook-bridge run build && npm --workspace=@agpet/desktop run build",
     "dist:win": "npm run build && npm --workspace=@agpet/desktop run dist:win",
+    "dist:mac": "npm run build && npm --workspace=@agpet/desktop run dist:mac",
     "test": "vitest run",
     "typecheck": "npm --workspace=@agpet/core run build && npm --workspace=@agpet/desktop run typecheck",
     "dev:emit": "node tools/dev-emit/emit.mjs"

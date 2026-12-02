@@ -1,0 +1,91 @@
+name: macOS Beta
+
+on:
+  push:
+    branches: [release/macos-beta]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-beta
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run dist:mac
+      - name: Mount and smoke-test the packaged desktop app
+        shell: bash
+        run: |
+          set -euo pipefail
+          disk=$(find release -maxdepth 1 -name '*-macOS-Beta-arm64.dmg' -print)
+          test -f "$disk"
+          hdiutil verify "$disk"
+          mount_dir=$(mktemp -d)
+          installed_dir=$(mktemp -d)
+          trap 'hdiutil detach "$mount_dir" -quiet || true' EXIT
+          hdiutil attach "$disk" -readonly -nobrowse -mountpoint "$mount_dir" -quiet
+          app_name='Antigravity Catgirl Pet.app'
+          ditto "$mount_dir/$app_name" "$installed_dir/$app_name"
+          app="$installed_dir/$app_name"
+          lipo -verify_arch arm64 "$app/Contents/MacOS/Antigravity Catgirl Pet"
+          codesign --verify --deep --strict "$app"
+          node tools/smoke-test/macos.mjs "$app"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-beta
+          path: release/*-macOS-Beta-arm64.dmg
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: macos-beta
+          path: release
+      - name: Publish GitHub prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          disk=$(find release -maxdepth 1 -name '*-macOS-Beta-arm64.dmg' -print)
+          test -f "$disk"
+          version=${disk#release/antigravity-desktop-pet-}
+          version=${version%-macOS-Beta-arm64.dmg}
+          tag="v${version}-macos-beta.1"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists."
+            exit 0
+          fi
+          cat > release-notes.md <<'EOF'
+          ## macOS Beta · Apple Silicon（M 系列）
+
+          下载 `.dmg`，打开后将 **Antigravity Catgirl Pet** 拖到「应用程序」。首次启动请手动打开桌宠。
+
+          **已通过自动化验证** · Apple Silicon macOS 构建、镜像校验和挂载、应用启动、默认待机动画解码，以及打包后的 Hook 桥接处理模拟事件。
+
+          **Beta 范围** · 这版采用临时签名，未使用 Developer ID 签名或 Apple 公证，macOS 可能拦截首次打开。双额度光球、随 Antigravity 自动启停和全屏让位暂未适配。会话定位、真实 Antigravity 联动及长时间桌面显示仍待实机验证。
+          EOF
+          gh release create "$tag" "$disk" --target "$GITHUB_SHA" \
+            --title "macOS Beta v${version}（Apple Silicon）" --prerelease --latest=false \
+            --notes-file release-notes.md

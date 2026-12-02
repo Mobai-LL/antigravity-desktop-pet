@@ -15,6 +15,7 @@
     "build": "electron-vite build",
     "predist:win": "node installer/build-watcher.cjs",
     "dist:win": "electron-builder --win nsis --x64 --publish never",
+    "dist:mac": "electron-builder --mac dmg --arm64 --publish never",
     "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json"
   },
   "dependencies": {
