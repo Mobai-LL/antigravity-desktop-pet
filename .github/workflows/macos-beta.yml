@@ -41,7 +41,7 @@ jobs:
           app_name='Antigravity Catgirl Pet.app'
           ditto "$mount_dir/$app_name" "$installed_dir/$app_name"
           app="$installed_dir/$app_name"
-          lipo -verify_arch arm64 "$app/Contents/MacOS/Antigravity Catgirl Pet"
+          lipo "$app/Contents/MacOS/Antigravity Catgirl Pet" -verify_arch arm64
           codesign --verify --deep --strict "$app"
           node tools/smoke-test/macos.mjs "$app"
       - uses: actions/upload-artifact@v4
