@@ -1,0 +1,8 @@
+{
+  "name": "@agpet/hook-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "node -e \"console.log('hook-bridge ready (zero-dependency CJS)')\""
+  }
+}

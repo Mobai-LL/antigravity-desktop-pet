@@ -1,0 +1,6 @@
+{
+  "name": "antigravity-catgirl-pet",
+  "displayName": "Catgirl Pet Bridge",
+  "description": "将 Antigravity 的 Agent 状态实时推送给桌面猫娘 antigravity-catgirl-pet（只读、始终放行）。",
+  "version": "0.1.0"
+}

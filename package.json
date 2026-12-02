@@ -1,0 +1,26 @@
+{
+  "name": "antigravity-desktop-pet",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "description": "Desktop catgirl companion and data center for Google Antigravity",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm --workspace=@agpet/desktop run dev",
+    "build": "npm --workspace=@agpet/core run build && npm --workspace=@agpet/hook-bridge run build && npm --workspace=@agpet/desktop run build",
+    "dist:win": "npm run build && npm --workspace=@agpet/desktop run dist:win",
+    "test": "vitest run",
+    "typecheck": "npm --workspace=@agpet/core run build && npm --workspace=@agpet/desktop run typecheck",
+    "dev:emit": "node tools/dev-emit/emit.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

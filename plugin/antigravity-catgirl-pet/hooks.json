@@ -1,0 +1,44 @@
+{
+  "catgirl-pet": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "__AGPET_HOOK_CMD__ SessionStart",
+        "timeout": 2
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "__AGPET_HOOK_CMD__ PreInvocation",
+        "timeout": 2
+      }
+    ],
+    "PostInvocation": [
+      {
+        "type": "command",
+        "command": "__AGPET_HOOK_CMD__ PostInvocation",
+        "timeout": 2
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "__AGPET_HOOK_CMD__ PostToolUse",
+            "timeout": 2
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "__AGPET_HOOK_CMD__ Stop",
+        "timeout": 2
+      }
+    ]
+  }
+}

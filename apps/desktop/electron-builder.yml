@@ -1,0 +1,55 @@
+appId: com.antigravitycatgirlpet.desktop
+productName: Antigravity Catgirl Pet
+directories:
+  output: ../../release
+files:
+  - out/**/*
+  - package.json
+  - '!**/*.map'
+asarUnpack:
+  - node_modules/sql.js/dist/sql-wasm.wasm
+extraResources:
+  - from: ../../skins/default
+    to: skins/default
+    filter:
+      - skin.json
+      - LICENSE-ART.md
+      - '*.png'
+      - actions/*.webm
+  - from: ../../plugin/antigravity-catgirl-pet
+    to: plugin/antigravity-catgirl-pet
+    filter:
+      - plugin.json
+      - hooks.json
+      - README.md
+  - from: ../../packages/hook-bridge/agpet-hook.cjs
+    to: agpet-hook.cjs
+  - from: ../../LICENSE
+    to: LICENSE
+  - from: ../../node_modules
+    to: licenses
+    filter:
+      - electron-builder/LICENSE
+      - lucide-react/LICENSE
+      - react/LICENSE
+      - react-dom/LICENSE
+      - scheduler/LICENSE
+      - tailwindcss/LICENSE
+      - vite/LICENSE.md
+  - from: dist/AntigravityPetWatcher.exe
+    to: AntigravityPetWatcher.exe
+  - from: ../../docs/assets/app-icon.png
+    to: app-icon.png
+win:
+  icon: ../../docs/assets/app-icon.ico
+  target: nsis
+  artifactName: antigravity-desktop-pet-${version}-Setup.exe
+nsis:
+  include: installer/follow-antigravity.nsh
+  installerIcon: ../../docs/assets/app-icon.ico
+  uninstallerIcon: ../../docs/assets/app-icon.ico
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  perMachine: false
+  createDesktopShortcut: false
+  runAfterFinish: false

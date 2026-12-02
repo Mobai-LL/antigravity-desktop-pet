@@ -1,0 +1,43 @@
+{
+  "name": "@agpet/desktop",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "author": "Mobai-LL",
+  "description": "Antigravity Catgirl Desktop Pet & Data Center",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "predev": "npm run ensure:electron",
+    "dev": "electron-vite dev",
+    "prepreview": "npm run ensure:electron",
+    "preview": "electron-vite preview",
+    "ensure:electron": "node -e \"if (!process.env.ELECTRON_EXEC_PATH) require('electron')\"",
+    "build": "electron-vite build",
+    "predist:win": "node installer/build-watcher.cjs",
+    "dist:win": "electron-builder --win nsis --x64 --publish never",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json"
+  },
+  "dependencies": {
+    "sql.js": "^1.17.0"
+  },
+  "devDependencies": {
+    "@agpet/core": "*",
+    "@types/node": "^20.17.10",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/sql.js": "^1.16.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "electron": "45.5.0",
+    "electron-builder": "26.18.1",
+    "electron-vite": "^2.3.0",
+    "lucide-react": "^0.468.0",
+    "postcss": "^8.4.49",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.2",
+    "vite": "^5.4.11",
+    "zustand": "^5.0.2"
+  }
+}

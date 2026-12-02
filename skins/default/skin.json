@@ -1,0 +1,84 @@
+{
+  "id": "default",
+  "name": "星空猫娘（默认）",
+  "author": "antigravity-catgirl-pet",
+  "version": "2.2.0",
+  "description": "紫蓝渐变双丸子头、异色瞳星空猫娘（全套 13 动作 24fps 透明 WebM 动画：待机/3种随机小动作/左右散步/思考/敲代码/终端/阅读/欢呼/报错/打盹）",
+  "license": "MIT",
+  "views": {
+    "front": "front.png",
+    "back": "back.png",
+    "left": "left.png",
+    "right": "right.png"
+  },
+  "actions": {
+    "idle": {
+      "video": "actions/idle.webm",
+      "loop": true
+    },
+    "idle_alt": {
+      "video": "actions/idle_alt.webm",
+      "loop": false
+    },
+    "idle_alt_2": {
+      "video": "actions/idle_alt_2.webm",
+      "loop": false
+    },
+    "idle_alt_3": {
+      "video": "actions/idle_alt_3.webm",
+      "loop": false
+    },
+    "walk_left": {
+      "video": "actions/walk_left.webm",
+      "loop": true
+    },
+    "walk_right": {
+      "video": "actions/walk_right.webm",
+      "loop": true
+    },
+    "think": {
+      "video": "actions/think.webm",
+      "loop": true
+    },
+    "cheer": {
+      "video": "actions/cheer.webm",
+      "loop": true
+    },
+    "wave": {
+      "video": "actions/cheer.webm",
+      "loop": true
+    },
+    "typing": {
+      "video": "actions/typing.webm",
+      "loop": true
+    },
+    "terminal": {
+      "video": "actions/terminal.webm",
+      "loop": true
+    },
+    "read": {
+      "video": "actions/read.webm",
+      "loop": true
+    },
+    "browse": {
+      "video": "actions/read.webm",
+      "loop": true
+    },
+    "summon": {
+      "video": "actions/think.webm",
+      "loop": true
+    },
+    "wait": {
+      "video": "actions/think.webm",
+      "loop": true
+    },
+    "sleep": {
+      "video": "actions/sleep.webm",
+      "loop": true
+    },
+    "panic": {
+      "video": "actions/panic.webm",
+      "loop": true
+    }
+  }
+}
